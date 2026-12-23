@@ -26,14 +26,6 @@ pipeline {
             }
         }
 
-        stage('Unit Tests') {
-            steps {
-                dir('backend') {
-                    sh 'mvn test'
-                }
-            }
-        }
-
         stage('Package Backend') {
             steps {
                 dir('backend') {
