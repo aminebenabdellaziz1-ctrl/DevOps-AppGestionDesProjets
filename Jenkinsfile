@@ -27,6 +27,30 @@ pipeline {
             }
         }
 
+        stage('Tests') {
+            steps {
+                echo 'Exécution des tests unitaires (non introduit pour le moment)'
+            }
+        }
+
+        stage('SonarQube') {
+            steps {
+                dir('backend') {
+                    withSonarQubeEnv('SonarQube-Server') {
+                        sh 'mvn sonar:sonar -Dsonar.token=$SONAR_AUTH_TOKEN'
+                    }
+                }
+            }
+        }
+
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+
         stage('Package Backend') {
             steps {
                 dir('backend') {

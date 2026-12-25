@@ -32,6 +32,9 @@
     </scm>
     <properties>
         <java.version>25</java.version>
+        <sonar.host.url>http://localhost:9000</sonar.host.url>
+        <sonar.projectKey>1.-DevOps-AppGestionDesProjets</sonar.projectKey>
+        <sonar.projectName>1. DevOps-AppGestionDesProjets</sonar.projectName>
     </properties>
     <dependencies>
         <dependency>
@@ -41,6 +44,11 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-webmvc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>3.1.0</version>
         </dependency>
 
         <dependency>
