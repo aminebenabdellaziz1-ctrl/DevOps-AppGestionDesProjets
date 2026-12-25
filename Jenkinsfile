@@ -37,7 +37,7 @@ pipeline {
             steps {
                 dir('backend') {
                     withSonarQubeEnv('SonarQube-Server') {
-                        sh 'mvn sonar:sonar -Dsonar.token=$SONAR_AUTH_TOKEN'
+                        sh 'mvn sonar:sonar -Dsonar.login=$SONAR_AUTH_TOKEN'
                     }
                 }
             }
